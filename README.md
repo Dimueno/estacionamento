@@ -199,7 +199,7 @@ Depois, gere o **instalador** (assistente + desinstalador, feitos em Tkinter e e
 powershell -ExecutionPolicy Bypass -File scripts\gerar_instalador.ps1
 ```
 
-O resultado é **`dist\Instalar_Estacionamento.exe`**, o arquivo que deve ser entregue ao cliente (código em `src/estacionamento/instalador.py`; o desinstalador é uma cópia do próprio programa, por isso o instalador tem só ~31 MB). O instalador não é versionado no repositório: gere-o localmente ou anexe-o a uma Release.
+O resultado é **`dist\Instalar_Estacionamento.exe`**, o arquivo que deve ser entregue ao cliente (código em `src/estacionamento/instalador.py`; o desinstalador é uma cópia do próprio programa, por isso o instalador tem só ~31 MB). O instalador não é versionado no repositório: gere-o localmente ou anexe-o a uma Release. Há também um plano para um instalador pequeno que baixa o programa de uma Release: [docs/INSTALADOR-ONLINE.md](docs/INSTALADOR-ONLINE.md).
 
 ## Telas
 

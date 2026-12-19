@@ -36,7 +36,7 @@ Security and quality: **scrypt** password hashes with salt, forced change of the
 
 ## Installation (end users)
 
-Build **`Instalar_Estacionamento.exe`** with `scripts\gerar_instalador.ps1` (see *Run from source*) and double-click it; the installer binary is not stored in the repository. **No Python and no administrator rights needed**: it installs per user into `%LOCALAPPDATA%\Programs\Estacionamento`.
+Build **`Instalar_Estacionamento.exe`** with `scripts\gerar_instalador.ps1` (see *Run from source*) and double-click it; the installer binary is not stored in the repository. A plan for a small installer that downloads the program from a Release is in [docs/INSTALADOR-ONLINE.md](docs/INSTALADOR-ONLINE.md) (Portuguese). **No Python and no administrator rights needed**: it installs per user into `%LOCALAPPDATA%\Programs\Estacionamento`.
 
 | 1. Welcome | 2. License | 3. Options |
 |---|---|---|
