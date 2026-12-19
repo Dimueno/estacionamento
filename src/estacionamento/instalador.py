@@ -1,9 +1,10 @@
-"""Instalador e desinstalador do Estacionamento (um único script, dois executáveis).
+"""Instalador e desinstalador do Estacionamento.
 
-* ``Instalar_Estacionamento.exe``  -> assistente de instalação (boas-vindas, licença, pasta, opções,
-  progresso com orientações de uso, conclusão).
-* ``Desinstalar.exe`` (copiado para a pasta do programa) -> remove arquivos, atalhos, registro e,
-  se o usuário deixar marcado, também os dados (banco, backups, recibos, logotipo).
+* ``Instalar_Estacionamento.exe`` (entrada: ``instalador/instalar.py``) -> assistente de instalação
+  (boas-vindas, licença, pasta, opções, progresso com orientações de uso, conclusão).
+* ``Desinstalar.exe``: uma cópia do próprio ``Estacionamento.exe`` feita na instalação; ``iniciar.py`` percebe
+  o nome e chama este módulo em modo desinstalar (remove arquivos, atalhos, registro e, se o usuário deixar
+  marcado, também os dados). Assim o instalador carrega só uma cópia do Python.
 
 Instalação por usuário (não exige administrador): %LOCALAPPDATA%\\Programs\\Estacionamento.
 Só biblioteca padrão (tkinter, winreg, ctypes, subprocess).
@@ -53,7 +54,7 @@ ORIENTACOES = [
 
 # ------------------------------------------------------------------ utilidades
 def recurso(nome: str) -> Path:
-    base = Path(sys._MEIPASS) if hasattr(sys, "_MEIPASS") else Path(__file__).resolve().parent / "payload"
+    base = Path(sys._MEIPASS) if hasattr(sys, "_MEIPASS") else Path(__file__).resolve().parents[2] / "instalador" / "payload"
     return base / nome
 
 
@@ -135,7 +136,7 @@ def centralizar(janela: tk.Tk, largura: int, altura: int) -> None:
 
 
 def icone(janela: tk.Tk) -> None:
-    for caminho in (recurso("icone.ico"),):
+    for caminho in (recurso("icone.ico"), Path(__file__).resolve().parent / "interface" / "recursos" / "icone.ico"):
         if caminho.exists():
             try:
                 janela.iconbitmap(str(caminho))
@@ -367,7 +368,7 @@ class Instalador(tk.Tk):
                 shutil.copy2(recurso(extra), destino / extra)
 
     def _desinstalador(self, destino: Path) -> None:
-        shutil.copy2(recurso(DESINSTALADOR), destino / DESINSTALADOR)
+        shutil.copy2(destino / EXE, destino / DESINSTALADOR)      # mesmo programa, em modo desinstalar (pelo nome)
 
     def _atalhos(self, destino: Path) -> None:
         exe = destino / EXE

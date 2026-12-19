@@ -9,4 +9,9 @@ if not getattr(sys, "frozen", False):
 from estacionamento.main import main  # noqa: E402
 
 if __name__ == "__main__":
-    main()
+    nome = Path(sys.executable if getattr(sys, "frozen", False) else sys.argv[0]).stem.lower()
+    if nome.startswith("desinstal") or "--desinstalar" in sys.argv:      # Desinstalar.exe = cópia deste programa
+        from estacionamento.instalador import principal
+        principal()
+    else:
+        main()
