@@ -36,7 +36,7 @@ Security and quality: **scrypt** password hashes with salt, forced change of the
 
 ## Installation (end users)
 
-Download **`Instalar_Estacionamento.exe`** from the [**Releases**](https://github.com/Dimueno/estacionamento/releases/latest) page and double-click it. **No Python and no administrator rights needed**: it installs per user into `%LOCALAPPDATA%\Programs\Estacionamento`.
+Build **`Instalar_Estacionamento.exe`** with `scripts\gerar_instalador.ps1` (see *Run from source*) and double-click it; the installer binary is not stored in the repository. **No Python and no administrator rights needed**: it installs per user into `%LOCALAPPDATA%\Programs\Estacionamento`.
 
 | 1. Welcome | 2. License | 3. Options |
 |---|---|---|
@@ -88,7 +88,7 @@ All three sit behind ports (`ProvedorPix`, `ProvedorCartao`, `EmissorNotaFiscal`
 
 ## Architecture
 
-`interface → nucleo ← infraestrutura`. `src/estacionamento/nucleo` holds entities, rules, ports (`typing.Protocol`) and use-case services in pure Python; `infraestrutura` implements the ports (SQLite, hashing, ESC/POS printing, clock, CEP lookup, CSV/XLSX, payment simulators); `interface` is the Tkinter UI; `composicao.py` wires everything. `instalador/instalador.py` is the installer/uninstaller.
+`interface → nucleo ← infraestrutura`. `src/estacionamento/nucleo` holds entities, rules, ports (`typing.Protocol`) and use-case services in pure Python; `infraestrutura` implements the ports (SQLite, hashing, ESC/POS printing, clock, CEP lookup, CSV/XLSX, payment simulators); `interface` is the Tkinter UI; `composicao.py` wires everything. `src/estacionamento/instalador.py` is the installer/uninstaller (entry point `instalador/instalar.py`); the uninstaller is a copy of the program itself running in uninstall mode.
 
 ## Run from source (development)
 

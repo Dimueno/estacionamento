@@ -59,7 +59,8 @@ Com tolerância **T** (minutos):
 estacionamento/
 ├── iniciar.py / executar.bat        # atalhos para rodar
 ├── pyproject.toml, requirements*.txt
-├── instalador/instalador.py         # assistente de instalação e desinstalador (Tkinter)
+├── instalador/instalar.py           # ponto de entrada do instalador
+├── (src/estacionamento/instalador.py: assistente de instalação e desinstalador, Tkinter)
 ├── scripts/
 │   ├── popular_dados_exemplo.py     # dados de exemplo (14 dias de movimento)
 │   ├── gerar_executavel.ps1         # build do .exe (PyInstaller)
@@ -89,7 +90,7 @@ Fluxo de dependência: `interface → nucleo ← infraestrutura`. Na versão web
 
 ## Instalação (para usar o programa)
 
-Baixe o **`Instalar_Estacionamento.exe`** na página de [**Releases**](https://github.com/Dimueno/estacionamento/releases/latest) e dê dois cliques. **Não precisa de Python nem de administrador**: a instalação é por usuário, em `%LOCALAPPDATA%\Programs\Estacionamento`.
+Gere o **`Instalar_Estacionamento.exe`** com `scripts\gerar_instalador.ps1` (veja *Como gerar o executável*) e dê dois cliques nele. **Não precisa de Python nem de administrador**: a instalação é por usuário, em `%LOCALAPPDATA%\Programs\Estacionamento`.
 
 | 1. Boas-vindas | 2. Licença | 3. Opções |
 |---|---|---|
@@ -111,7 +112,7 @@ Baixe o **`Instalar_Estacionamento.exe`** na página de [**Releases**](https://g
 ### Desinstalar (remove tudo)
 * **Configurações do Windows › Aplicativos › Estacionamento › Desinstalar**, ou
 * atalho **Desinstalar Estacionamento** no Menu Iniciar, ou
-* `Desinstalar.exe` na pasta do programa (modo silencioso para TI: `Desinstalar.exe --silencioso`, e `--manter-dados` para guardar o banco).
+* `Desinstalar.exe` na pasta do programa (uma cópia do próprio programa que roda em modo desinstalar; modo silencioso para TI: `Desinstalar.exe --silencioso`, e `--manter-dados` para guardar o banco).
 
 Remove o programa, o desinstalador, os atalhos, a inicialização com o Windows e **todas as chaves de registro**. Uma caixa marcada por padrão apaga também **os seus dados** (banco, backups, recibos e logotipo); desmarque para guardá-los. O programa não deixa nada no registro além das chaves de instalação, e ao desinstalar a pasta é apagada por completo.
 
@@ -198,7 +199,7 @@ Depois, gere o **instalador** (assistente + desinstalador, feitos em Tkinter e e
 powershell -ExecutionPolicy Bypass -File scripts\gerar_instalador.ps1
 ```
 
-O resultado é **`dist\Instalar_Estacionamento.exe`**, o arquivo que deve ser entregue ao cliente (código em `instalador/instalador.py`).
+O resultado é **`dist\Instalar_Estacionamento.exe`**, o arquivo que deve ser entregue ao cliente (código em `src/estacionamento/instalador.py`; o desinstalador é uma cópia do próprio programa, por isso o instalador tem só ~31 MB). O instalador não é versionado no repositório: gere-o localmente ou anexe-o a uma Release.
 
 ## Telas
 
