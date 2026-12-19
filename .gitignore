@@ -1,0 +1,10 @@
+dist/
+build/
+instalador/payload/
+instalador/saida/
+instalador/build/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.db
+*.spec

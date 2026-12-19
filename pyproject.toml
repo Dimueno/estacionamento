@@ -1,0 +1,10 @@
+[project]
+name = "estacionamento"
+version = "1.0.0"
+description = "Sistema desktop de gerenciamento de estacionamento (Tkinter + SQLite)"
+requires-python = ">=3.10"
+dependencies = ["openpyxl>=3.1"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
